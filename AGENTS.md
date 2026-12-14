@@ -1,5 +1,7 @@
 # Instructions for agents
 
+Do not edit `README.md` or `AGENTS.md` unless Tilo explicitly requests a change to that file.
+
 Work only on the assigned task within `sympy.core`. Do not consult the
 archived project unless the user explicitly requests it.
 
