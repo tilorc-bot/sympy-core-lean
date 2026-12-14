@@ -3,6 +3,8 @@
 Work only on the assigned task within `sympy.core`. Do not consult the
 archived project unless the user explicitly requests it.
 
+Only the top-level agent reads the [delegation instructions](https://github.com/tilorc-bot/sympy-core-lean/issues/1#issuecomment-7710036751), and only when the user requests subagents.
+
 ## Establishing intended semantics
 
 - Formalize one meaning for each operation, as intended by SymPy
