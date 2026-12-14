@@ -23,6 +23,19 @@ archived project unless the user explicitly requests it.
 - Do not use `sorry`, `admit` or axioms to discharge proof obligations.
   Run `lake build` after changing Lean code.
 
+## Reviewing SymPy tests
+
+- Import the existing definitions unchanged. If a definition is missing
+  or disputed, report the gap separately. Never derive a definition
+  from the expected result under review.
+- Link to the assertion at its exact SymPy revision. Show the assertion,
+  its assumptions and the Lean proposition together. Identify any claim
+  about expression structure or Python behavior outside the proposition.
+- Before reporting a mathematical error as verified, prove the negation
+  of the claim or give a Lean-checked counterexample satisfying every
+  hypothesis. Cite the Lean revision and theorem. A failed proof or
+  inconsistent hypotheses alone do not refute the claim.
+
 ## Style and documentation
 
 - Follow Mathlib naming and formatting conventions.

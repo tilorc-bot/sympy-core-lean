@@ -22,6 +22,21 @@ with counterexamples showing why their hypotheses matter. Where useful,
 we can then implement a symbolic transformation and prove that it
 preserves the stated semantics.
 
+## Intended use cases
+
+- **Review a proposed simplification.** Prove when it preserves values
+  and definedness, and find counterexamples to weaker hypotheses.
+- **Investigate a failing test.** Check the expected result independently
+  of the implementation to help decide whether the code or the test
+  needs to change.
+- **Find mistakes in passing tests.** Search the existing suite for
+  incorrect mathematical expectations and give maintainers a
+  Lean-checked counterexample for each finding.
+
+Lean checks the translated proposition. Reviewers still need to compare
+it with the original assertion. For example, a test may require a
+particular expression tree even when several trees have the same value.
+
 ## Why start over?
 
 The first attempt, preserved separately as `sympy-core-lean-archive`,
