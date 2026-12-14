@@ -1,1 +1,1 @@
-import SympyCore.Scalar
+import SympyCore.NumberKind

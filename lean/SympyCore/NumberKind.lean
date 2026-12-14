@@ -2,13 +2,25 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.PFun
 import Mathlib.Data.PNat.Defs
 
+/-!
+# Finite complex expressions in SymPy's NumberKind
+
+SymPy 1.14.0's [NumberKind](https://github.com/sympy/sympy/blob/16fa855354eb7bcabd3fe10993841e03b1382692/sympy/core/kind.py#L106-L137)
+also includes infinities and `nan`. This module covers only finite complex assignments,
+negation and positive integer powers.
+
+Mathlib supplies the values and arithmetic (`ℂ`), exponents (`ℕ+`), sets of assignments
+(`Set`) and partial functions (`PFun`, written `→.`). We define the expression trees,
+their evaluation and the two comparisons of meanings below.
+-/
+
 namespace SympyCore
 
 /-- Each symbol receives a finite complex value. Assumptions are sets of assignments,
 such as `{ρ : Assignment | ρ "x" ≠ 0}`. Use `Set.univ` for no further restrictions. -/
 abbrev Assignment := String → ℂ
 
-/-- Scalar syntax before any simplification. Equality here compares trees.
+/-- Syntax before any simplification. Equality here compares trees.
 Positive integer powers exclude both negative exponents and the case `0 ^ 0`. -/
 inductive Expr where
   | symbol (name : String)
