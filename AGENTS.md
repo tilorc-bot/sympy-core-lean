@@ -1,35 +1,32 @@
-# Working on sympy-core-lean
+# Instructions for agents
 
-Read [README.md](README.md) first. Keep the scope within `sympy.core`.
-Leave the archived project out of your working context unless the user
-explicitly requests a comparison or recovery of a specific result.
+Work only on the assigned task within `sympy.core`. Do not consult the
+archived project unless the user explicitly requests it.
 
-## Choosing work
+## Establishing intended semantics
 
-- Start with a mathematical question. State the intended theorem and
-  try to break it with a small example before adding infrastructure.
-- Use Mathlib definitions and lemmas where they fit. Introduce a new
-  abstraction when concrete results show why it is needed.
-- Give each interpretation an explicit domain. Distinguish an undefined
-  value, an exceptional object and a fact we cannot establish.
-- For a rewrite, say whether it preserves the domain as well as the
-  value. Include a checked counterexample when dropping a hypothesis
-  would make the claim false.
-- Keep Python execution details out of the mathematical definitions.
-  If an observation about SymPy motivates a theorem, cite the version
-  and relevant source or example. Label finite checks as observations.
+- Formalize one meaning for each operation, as intended by SymPy
+  maintainers. Do not implement competing interpretations.
+- When intent is unclear, cite direct statements by SymPy maintainers.
+  Link to the specific issue comment, review or mailing list message
+  and identify the author. Code and tests alone cannot establish intent.
+- If sources conflict or leave the question open, present the evidence
+  to the user and ask for a decision before encoding the disputed rule.
 
-## Lean and documentation
+## Lean definitions and proofs
 
-- Follow Mathlib naming and formatting conventions. Organize files by
-  mathematical topic. Keep related definitions, laws and examples easy
-  to read together. Give long proofs their own section or file.
-- Use a short module docstring to explain the question and declaration
-  docstrings to explain conventions, hypotheses and surprising cases.
-  Avoid comments that repeat the Lean syntax.
-- Keep the README a short introduction. Put mathematical explanations
-  beside the Lean they describe. Omit progress logs, coverage ledgers,
-  handoff files and per-module Markdown summaries.
-- Once Lean code exists, run `lake build` before reporting it complete.
-  Leave no `sorry`, `admit` or axioms standing in for proofs. Report
-  exactly what the theorems establish and any checks you could not run.
+- Check Mathlib for an existing definition before introducing a new one.
+  Where Mathlib supplies a default value outside the intended domain,
+  guard the operation or require a proof of its domain condition.
+- For each rewrite, state its hypotheses and whether it preserves
+  definedness as well as values.
+- Do not use `sorry`, `admit` or axioms to discharge proof obligations.
+  Run `lake build` after changing Lean code.
+
+## Style and documentation
+
+- Follow Mathlib naming and formatting conventions.
+- Put mathematical explanations and source citations in Lean docstrings
+  beside the relevant declarations. Label observations about Python
+  behavior with the SymPy version and a source link or reproducer.
+- Do not create additional Markdown files unless the user requests them.
