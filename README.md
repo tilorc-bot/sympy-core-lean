@@ -5,17 +5,6 @@ state, prove or refute mathematical claims about `sympy.core`. The
 definitions should capture the intended meaning of SymPy expressions
 and let proofs use Mathlib directly.
 
-## Try the first example
-
-With Lean's toolchain manager `elan` installed, run `lake build` from
-the repository root. This checks the library and the example together.
-
-- [Scalar.lean](SympyCore/Scalar.lean) defines symbols, negation and
-  positive integer powers under finite complex assignments.
-- [PowerBug.lean](Examples/PowerBug.lean) imports `SympyCore` and examines
-  two assertions from SymPy's `test_powerbug`. Start here to see how a
-  Python assertion translates into a mathematical claim.
-
 ## What counts as a valid simplification?
 
 Consider replacing `x / x` with `1`. In ordinary complex arithmetic
