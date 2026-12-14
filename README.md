@@ -1,8 +1,9 @@
 # sympy-core-lean
 
-What do expressions in `sympy.core` mean, and when is it safe to
-simplify them? This project aims to answer those questions in Lean
-using Mathlib.
+The goal is to give SymPy maintainers Lean definitions they can use to
+state, prove or refute mathematical claims about `sympy.core`. The
+definitions should capture the intended meaning of SymPy expressions
+and let proofs use Mathlib directly.
 
 ## What counts as a valid simplification?
 
@@ -17,10 +18,9 @@ structural equality, agreement on a common domain, and equality of
 domains separate. Give assumptions a mathematical meaning and spell
 out how exceptional objects such as `nan` and `zoo` are interpreted.
 
-The first goal is a small set of readable theorems about arithmetic,
-with counterexamples showing why their hypotheses matter. Where useful,
-we can then implement a symbolic transformation and prove that it
-preserves the stated semantics.
+The first test of the design is whether a maintainer can take a claim
+from a real SymPy test and express it in Lean without changing the
+definitions. Add supporting lemmas when they make that work easier.
 
 ## Intended use cases
 
