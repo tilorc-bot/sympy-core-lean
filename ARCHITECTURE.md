@@ -5,10 +5,9 @@ compares `x**2` with `(-x)**2`. By the time SymPy compares them, both sides are
 `x**2`. Keeping the original operands lets us ask whether that simplification
 preserved the meaning of the right side.
 
-[The example script](examples/generate_propositions.py) uses the proposed `runner`,
-`exprcore_sympy` and `lean_printer` APIs from [issue #3](https://github.com/tilorc-bot/sympy-core-lean/issues/3).
-The diagram shows the intended workflow. The left column traces the same assertion
-through both paths.
+## Data flow
+
+The left column follows the square assertion through both paths.
 
 ```mermaid
 ---
@@ -42,6 +41,14 @@ flowchart TD
     P -->|LeanModule.write<br/><span class='filepath'>module.py</span>| M(["<span class='sample end'><span class='filepath'>PowerBugProps.lean</span></span><br/>Lean module"])
 ```
 
+## Example
+
+[`examples/generate_propositions.py`](examples/generate_propositions.py) shows how
+to use the [proposed Python APIs](https://github.com/tilorc-bot/sympy-core-lean/issues/3#proposed-python-apis)
+to turn `test_powerbug` into a Lean module. It captures assertions with `runner`,
+simplifies each operand through `exprcore_sympy`, and uses `lean_printer` to
+write the propositions.
+
 In the [expected Lean output](examples/generated/PowerBugProps.lean),
 `identity_371` compares the two original operands. `rhs_371` compares the right
 operand before and after simplification. Both ask whether the expressions have
@@ -49,3 +56,26 @@ the same domain and agree wherever defined, with `x` ranging over finite complex
 
 Each declaration names a proposition. Keep proofs in a separate file so
 regenerating the example preserves them.
+
+## Dependencies
+
+Each arrow points to a library the caller uses. Only the example script
+depends on all three libraries.
+
+```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 310
+  themeCSS: |
+    .filepath { background: #e5e7eb; color: #4b5563; font: 14px monospace; padding: 1px 3px; border-radius: 3px; white-space: nowrap; }
+---
+flowchart TD
+    X["<span class='filepath'>examples/generate_propositions.py</span>"] --> R["runner"]
+    X --> A["exprcore_sympy"]
+    X --> P["lean_printer"]
+    R --> A
+    A --> E["exprcore"]
+    A --> S["SymPy"]
+    P --> E
+```
