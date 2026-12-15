@@ -1,0 +1,3 @@
+# From the repository root, install with python -m pip install -r examples/requirements.txt
+exprcore @ git+https://github.com/TiloRC/exprcore.git@69b29eb1401fa937c16431ec79866283895b230e
+./exprcore_sympy[test]
