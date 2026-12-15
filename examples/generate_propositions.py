@@ -1,20 +1,19 @@
-"""Run `python -m examples.generate_propositions` with the libraries from #3."""
+"""Example client for the proposed APIs in issue #3."""
 
 import sys
 from pathlib import Path
 
 try:
     from exprcore_sympy.conversions import sympy_simplify
-    from runner.runner import run_test
-
     from lean_printer.module import LeanModule, Source
     from lean_printer.printer import UnsupportedExpression
     from lean_printer.propositions import equivalent, identity
+    from runner.runner import run_test
 except ModuleNotFoundError as exc:
-    if exc.name not in {"exprcore_sympy", "exprcore", "exprcore_numbers", "runner"}:
+    if exc.name not in {"exprcore_sympy", "lean_printer", "runner"}:
         raise
     raise SystemExit(
-        f"Missing {exc.name}. This example requires the libraries in issue #3."
+        f"Missing {exc.name}. This example requires the proposed libraries in issue #3."
     ) from exc
 
 OUTPUT = Path(__file__).resolve().parents[1] / "lean/Examples/PowerBugProps.lean"
