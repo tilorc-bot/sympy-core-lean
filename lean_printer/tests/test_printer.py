@@ -1,3 +1,5 @@
+import sys
+
 import pytest
 from exprcore_numbers import (
     BoolKind,
@@ -73,3 +75,13 @@ def test_general_multiplication(expr):
 def test_unsupported_expression(expr):
     with pytest.raises(UnsupportedExpression):
         LeanPrinter().to_lean(expr)
+
+
+def test_oversized_integers_do_not_break_skip_handling():
+    limit = sys.get_int_max_str_digits()
+    if not 0 < limit <= 10000:
+        pytest.skip("Requires a moderate Python decimal digit limit")
+    huge = 10**limit
+    for expr in (x**huge, x + huge):
+        with pytest.raises(UnsupportedExpression):
+            LeanPrinter().to_lean(expr)

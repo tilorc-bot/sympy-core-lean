@@ -18,9 +18,7 @@ class LeanPrinter:
     def to_lean(self, expr: Expr) -> str:
         """Render a NumberKind symbol, negation or positive integer power."""
         if not isinstance(expr, Expr) or expr.kind != NumberKind:
-            raise UnsupportedExpression(
-                f"Expected a NumberKind expression, got {expr!r}."
-            )
+            raise UnsupportedExpression("Expected a NumberKind expression.")
 
         if expr.is_symbol:
             name = expr.name
@@ -51,6 +49,13 @@ class LeanPrinter:
             term = self.to_lean(base)
             if not base.is_symbol:
                 term = f"({term})"
-            return f"{term}.pow {n}"
+            try:
+                return f"{term}.pow {n}"
+            except ValueError as exc:
+                raise UnsupportedExpression(
+                    "Exponent exceeds Python's decimal digit limit."
+                ) from exc
 
-        raise UnsupportedExpression(f"No Lean translation for {expr!r}.")
+        raise UnsupportedExpression(
+            "No Lean translation for this NumberKind expression."
+        )
