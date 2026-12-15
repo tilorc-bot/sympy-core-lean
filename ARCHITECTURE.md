@@ -5,7 +5,7 @@ compares `x**2` with `(-x)**2`. By the time SymPy compares them, both sides are
 `x**2`. Keeping the original operands lets us ask whether that simplification
 preserved the meaning of the right side.
 
-[The example script](generate_propositions.py) uses the proposed `runner`,
+[The example script](examples/generate_propositions.py) uses the proposed `runner`,
 `exprcore_sympy` and `lean_printer` APIs from [issue #3](https://github.com/tilorc-bot/sympy-core-lean/issues/3).
 The diagram shows the intended workflow. The left column traces the same assertion
 through both paths.
@@ -42,10 +42,10 @@ flowchart TD
     P -->|LeanModule.write<br/><span class='filepath'>module.py</span>| M(["<span class='sample end'><span class='filepath'>PowerBugProps.lean</span></span><br/>Lean module"])
 ```
 
-In the [expected Lean output](../lean/Examples/PowerBugProps.lean),
+In the [expected Lean output](examples/generated/PowerBugProps.lean),
 `identity_371` compares the two original operands. `rhs_371` compares the right
 operand before and after simplification. Both ask whether the expressions have
 the same domain and agree wherever defined, with `x` ranging over finite complex values.
 
-Each declaration names a proposition. Proofs belong in a separate file that
-imports `Examples.PowerBugProps`, so regenerating the module preserves them.
+Each declaration names a proposition. Keep proofs in a separate file so
+regenerating the example preserves them.
