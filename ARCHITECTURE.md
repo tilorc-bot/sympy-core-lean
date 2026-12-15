@@ -1,13 +1,9 @@
 # From a SymPy assertion to Lean propositions
 
-[SymPy 1.14.0’s square assertion](https://github.com/sympy/sympy/blob/16fa855354eb7bcabd3fe10993841e03b1382692/sympy/core/tests/test_arit.py#L369-L371)
-compares `x**2` with `(-x)**2`. By the time SymPy compares them, both sides are
-`x**2`. Keeping the original operands lets us ask whether that simplification
-preserved the meaning of the right side.
+The system translates SymPy unit test assertions into Lean propositions,
+preserving expressions before and after automatic simplification.
 
 ## Data flow
-
-The left column follows the square assertion through both paths.
 
 ```mermaid
 ---
@@ -43,24 +39,23 @@ flowchart TD
 
 ## Example
 
-[`examples/generate_propositions.py`](examples/generate_propositions.py) shows how
-to use the [proposed Python APIs](https://github.com/tilorc-bot/sympy-core-lean/issues/3#proposed-python-apis)
-to turn `test_powerbug` into a Lean module. It captures assertions with `runner`,
-simplifies each operand through `exprcore_sympy`, and uses `lean_printer` to
-write the propositions.
+[`generate_propositions.py`](examples/generate_propositions.py) shows how to use
+the [proposed APIs](https://github.com/tilorc-bot/sympy-core-lean/issues/3#proposed-python-apis)
+to generate a Lean module from [SymPy 1.14.0’s `test_powerbug`](https://github.com/sympy/sympy/blob/16fa855354eb7bcabd3fe10993841e03b1382692/sympy/core/tests/test_arit.py#L369-L371).
 
-In the [expected Lean output](examples/generated/PowerBugProps.lean),
-`identity_371` compares the two original operands. `rhs_371` compares the right
-operand before and after simplification. Both ask whether the expressions have
-the same domain and agree wherever defined, with `x` ranging over finite complex values.
+For line 371, the [expected output](examples/generated/PowerBugProps.lean)
+poses two questions about finite complex values of `x`.
 
-Each declaration names a proposition. Keep proofs in a separate file so
-regenerating the example preserves them.
+- `identity_371` asks whether the two sides of the original assertion agree.
+- `rhs_371` asks whether simplifying the right side preserves its meaning.
+
+In each comparison, the expressions must be defined for the same inputs
+and agree on those inputs.
+Proofs belong in a separate file so regeneration preserves them.
 
 ## Dependencies
 
-Each arrow points to a library the caller uses. Only the example script
-depends on all three libraries.
+Each arrow points from a caller to a library it uses.
 
 ```mermaid
 ---
